@@ -1,7 +1,7 @@
 /* INFERA · one subscribe module for every page.
    ------------------------------------------------------------------
    SET THIS ONE LINE when the list backend is deployed (see
-   _agent/subscribe-backend/README.md). Until it is set, the forms tell the
+   the private ops notes). Until it is set, the forms tell the
    reader the truth: their email app opens and nothing is saved until they
    press send.
 */
