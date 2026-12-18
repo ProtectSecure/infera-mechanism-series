@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mechanism Brief № 017 · Who Tells the Claimant · Infera</title>
+<link rel="canonical" href="https://series.melophon.com/brief-who-tells-the-claimant.html">
+<meta name="description" content="Attackers hit unemployment systems in at least 17 states starting in December 2026. Two states have begun telling claimants their data was exposed; most have said only that a portal is down. Who has to tell you, how fast, and what lets them wait.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brief № 017 · Who Tells the Claimant">
+<meta property="og:description" content="A website going dark is not a breach notice. Who has to tell unemployment claimants their records were exposed, and what lets them wait.">
+<meta property="og:url" content="https://series.melophon.com/brief-who-tells-the-claimant.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Layout: Mechanism Brief house system. Brief 017 opens on a notice clock, then a record replay, a notice chain, a who-has-told table, both sides, a checklist and pre-registered calls. */
+:root{
+  --ink:#0A0A0A; --paper:#FBF7EB; --paper2:#F3EEDC; --cha:#C8FF1E; --pnk:#FF1A6B; --blu:#1E3CFF; --yel:#FFD500; --gray:#57534A; --gray2:#8C877A; --soft:#d8d2c2; --line:#2b2a27; --ice:#9FE3FF;
+  --f-display:'Archivo Black',Impact,'Arial Black',sans-serif; --f-body:'Space Grotesk',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace; --f-serif:'Instrument Serif',Georgia,serif;
+  --maxw:1120px; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden;margin:0}
+::selection{background:var(--yel);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+.ab{font-family:var(--f-display);letter-spacing:-.01em;line-height:1.03;font-weight:400}
+.band{padding-block:80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band.dark{background:var(--ink);color:var(--paper)}
+.band.alt{background:var(--paper2)}
+.wrap{max-width:var(--maxw);margin:0 auto;display:grid;gap:22px}
+.eco{font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px 14px;border-bottom:3px solid var(--ink);background:var(--paper)}
+.eco a{text-decoration:none} .eco .cur{color:var(--pnk)} .eco .rv{margin-left:auto;background:var(--yel);padding:2px 7px}
+.stageno{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{border:2px solid currentColor;padding:3px 8px;font-size:10.5px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.h-xl{font-size:clamp(42px,7.4vw,96px)} .h-l{font-size:clamp(30px,5vw,58px)} .h-m{font-size:clamp(22px,2.6vw,30px)}
+.hl-y{background:var(--yel);color:var(--ink);padding:0 .12em} .hl-p{background:var(--pnk);color:var(--paper);padding:0 .12em}
+.lede{font-size:clamp(18px,2vw,22px);max-width:62ch;margin:0}
+.p{max-width:66ch;margin:0}
+.src{font:500 11px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--gray)}
+.dark .src{color:var(--gray2)}
+.chip{display:inline-block;font:700 10px/1 var(--f-mono);letter-spacing:.08em;padding:4px 6px 3px;border:1.5px solid currentColor;vertical-align:1px;white-space:nowrap}
+.fact{color:#127a43}.rep{color:#9a6400}.inf{color:#5a43a0}.watch{color:var(--gray)}
+.dark .fact{color:var(--cha)}.dark .rep{color:var(--yel)}.dark .inf{color:#b9a3ff}.dark .watch{color:var(--soft)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero > *{min-width:0}
+.unit{max-width:380px;width:100%;justify-self:center;border:4px solid var(--paper);padding:18px;display:grid;gap:14px;background:#151513}
+.unit .lbl{font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gray2);display:flex;justify-content:space-between}
+.unit .lcd{background:#0d1a12;border:3px solid #2b2a27;padding:16px 14px;text-align:right;font:700 clamp(46px,7vw,72px)/1 var(--f-mono);color:var(--ice);letter-spacing:-.02em;transition:color .4s}
+.unit .lcd.hot{color:var(--pnk)}
+.unit .lcd small{font-size:.38em;margin-left:4px}
+.unit .bar{height:14px;border:2px solid var(--paper);position:relative;background:linear-gradient(90deg,var(--ice) 0%,var(--ice) 25%,var(--yel) 55%,var(--pnk) 100%)}
+.unit .bar i{position:absolute;top:-6px;width:4px;height:22px;background:var(--paper);left:0;transition:left 3.2s cubic-bezier(.4,.1,.3,1)}
+.unit .scale{display:flex;justify-content:space-between;font:500 11px var(--f-mono);color:var(--gray2)}
+.unit .st{font:700 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cha)}
+.unit .st.hot{color:var(--pnk)}
+.unit button{justify-self:start;font:700 12px var(--f-mono);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:0;padding:8px 12px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.stat{border:3px solid var(--paper);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.stat .n{font:400 clamp(28px,4vw,46px)/1 var(--f-display)}
+.stat .l{font:500 11px/1.45 var(--f-mono);letter-spacing:.06em}
+.stat.p2{background:var(--pnk);color:var(--paper);border-color:var(--pnk)}
+.stat.p2 .chip{color:var(--paper)}
+
+/* replay */
+.replay{border:3px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+.replay .ctl{border-right:3px solid var(--ink);padding:18px;display:grid;gap:12px;align-content:start;background:var(--ink);color:var(--paper)}
+.replay .clock{font:700 clamp(26px,3vw,36px)/1 var(--f-mono);color:var(--yel)}
+.replay .ctl small{font:500 11px/1.5 var(--f-mono);color:var(--gray2)}
+.replay .ctl button{font:700 13px var(--f-mono);letter-spacing:.08em;background:var(--pnk);color:var(--paper);border:0;padding:10px 14px;cursor:pointer;text-align:left}
+.replay .ctl button.sec{background:transparent;border:2px solid var(--paper)}
+.feed{list-style:none;margin:0;padding:0;display:grid}
+.feed li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:13px 18px;border-bottom:1.5px solid var(--ink);opacity:.18;transition:opacity .5s,background .5s}
+.feed li:last-child{border-bottom:0}
+.feed li.on{opacity:1}
+.feed li.now{background:var(--yel)}
+.feed .d{font:700 12px var(--f-mono);letter-spacing:.06em}
+.feed p{margin:0;font-size:15.5px}
+
+/* support clock */
+.picker{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);border:3px solid var(--ink);background:var(--paper)}
+.opts{display:grid;align-content:start;border-right:3px solid var(--ink)}
+.opts button{font:600 15px var(--f-body);text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1.5px solid var(--ink);padding:12px 16px;cursor:pointer}
+.opts button small{display:block;font:500 10.5px var(--f-mono);letter-spacing:.06em;color:var(--gray);text-transform:uppercase}
+.opts button:hover{background:var(--paper2)}
+.opts button[aria-selected="true"]{background:var(--yel)}
+.panel{padding:20px 22px;display:grid;gap:14px;align-content:start;min-width:0}
+.panel h3{font:400 clamp(24px,3vw,34px)/1.05 var(--f-display)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.rule b{display:block;font:700 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
+.rule p{margin:0;font-size:15.5px}
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-top:1.5px dashed var(--gray);padding-top:14px}
+.dial svg{width:92px;height:92px;display:block}
+.dial .dt{font:500 13px/1.5 var(--f-mono)}
+.dial .dt b{font:400 20px/1.1 var(--f-display);display:block;margin-bottom:2px}
+.arc{transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:3px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1.5px solid var(--ink)}
+thead th{background:var(--ink);color:var(--paper);font:700 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+tbody th{font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--paper2);width:16%}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.yes{background:var(--cha);font:700 11px var(--f-mono);padding:2px 6px;letter-spacing:.06em;white-space:nowrap}
+.no{background:var(--pnk);color:var(--paper);font:700 11px var(--f-mono);padding:2px 6px;letter-spacing:.06em;white-space:nowrap}
+.part{background:var(--yel);font:700 11px var(--f-mono);padding:2px 6px;letter-spacing:.06em;white-space:nowrap}
+
+/* worked */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:3px solid var(--paper);padding:18px;display:grid;gap:10px;align-content:start}
+.card .k{font:700 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cha)}
+.card h3{font:400 24px/1.1 var(--f-display)}
+.card p{margin:0;font-size:15.5px}
+.card .lim{border-top:1.5px dashed var(--gray2);padding-top:10px;font-size:14.5px;color:var(--soft)}
+
+/* checklist */
+.check{list-style:none;margin:0;padding:0;display:grid;border-top:3px solid var(--ink)}
+.check li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1.5px solid var(--ink);align-items:start}
+.check input{width:26px;height:26px;accent-color:var(--pnk);margin:2px 0 0}
+.check label b{display:block;font-weight:700}
+.check label span{font-size:15.5px}
+.check label span.chip{font-size:10px}
+.check li.done label b{text-decoration:line-through;text-decoration-thickness:2px}
+.prog{font:700 12px var(--f-mono);letter-spacing:.08em}
+
+/* sides, ties, watch */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side{border-top:6px solid var(--ink);padding-top:14px;display:grid;gap:10px;align-content:start}
+.side h3{font:400 24px/1.1 var(--f-display)}
+.side ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.ties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tie{border:3px solid var(--ink);padding:16px;display:grid;gap:8px;align-content:start;text-decoration:none;background:var(--paper)}
+a.tie:hover{background:var(--yel)}
+.tie.sib{border-style:dashed}
+.tie .k{font:700 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.tie h3{font:400 20px/1.1 var(--f-display)}
+.tie p{margin:0;font-size:15px}
+.watchlist{display:grid;border-top:3px solid var(--ink)}
+.w{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:14px;padding:12px 0;border-bottom:1.5px solid var(--ink);align-items:baseline}
+.w .d{font:700 12px var(--f-mono);letter-spacing:.06em}
+.w p{margin:0;font-size:15.5px}
+.w .chip{justify-self:start}
+.sources{columns:2;column-gap:32px;font-size:13px;margin:0;padding-left:18px}
+.sources li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+footer.colo{font:500 12px/1.6 var(--f-mono);display:grid;gap:8px}
+
+@media (max-width:900px){
+  .hero,.picker,.replay{grid-template-columns:1fr}
+  .opts{border-right:0;border-bottom:3px solid var(--ink);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .replay .ctl{border-right:0;border-bottom:3px solid var(--ink)}
+  .ties{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .ties,.sides,.rules,.cards{grid-template-columns:1fr}
+  .sources{columns:1}
+  .w{grid-template-columns:1fr;gap:4px}
+  .feed li{grid-template-columns:1fr;gap:2px}
+  .band{padding-block:56px}
+  .dial{grid-template-columns:1fr}
+}
+.alg{color:#b3261e}.dark .alg{color:#ff8a7a}
+.note{border-left:6px solid var(--pnk);padding:4px 0 4px 16px;max-width:76ch}.note p{margin:0}
+/* hero folder */
+.folder{max-width:400px;width:100%;justify-self:center;margin:0;display:grid;gap:12px}
+.folder .tabline{display:flex;justify-content:space-between;gap:8px;font:700 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:#d9b35a;color:var(--ink);padding:8px 12px;width:88%;border-radius:6px 6px 0 0}
+.fbody{position:relative;background:#e8d8a8;color:var(--ink);padding:16px;display:grid;gap:8px;min-height:250px;overflow:hidden;margin-top:-12px;border-radius:0 6px 6px 6px}
+.frow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font:500 12.5px/1.4 var(--f-mono);border-bottom:1px dashed rgba(10,10,10,.3);padding-bottom:6px}
+.frow b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#57534a}
+#fstatus.ok{color:#127a43;font-weight:700}#fstatus.bad{color:#b3261e;font-weight:700}
+.prints{position:relative;display:grid;gap:6px;margin-top:4px}
+.print{background:#fbf7eb;border:1px solid #bdb5a0;padding:6px 8px;font:500 11px var(--f-mono);transform:rotate(var(--r));box-shadow:0 2px 6px rgba(0,0,0,.25);animation:drop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+.stamp{position:absolute;right:14px;bottom:20px;font:400 30px/1 var(--f-display);color:#b3261e;border:4px solid #b3261e;padding:4px 10px;transform:rotate(-12deg) scale(2);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);text-transform:uppercase;pointer-events:none}
+.stamp.on{opacity:.88;transform:rotate(-12deg) scale(1)}
+.fctl{display:flex;gap:8px;flex-wrap:wrap}
+.fctl button,.sctl button{font:700 12px var(--f-mono);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:0;padding:10px 14px;cursor:pointer;min-height:40px}
+.fctl button.sec{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.acts{display:grid;gap:8px}
+.act{text-align:left;font:500 15px/1.35 var(--f-body);background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:10px 12px 10px 40px;cursor:pointer;position:relative;min-height:44px}
+.act:before{content:"";position:absolute;left:12px;top:12px;width:16px;height:16px;border:2px solid var(--ink)}
+.act[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.act[aria-pressed="true"]:before{background:var(--cha);border-color:var(--cha)}
+.reading{border:3px solid var(--ink);background:var(--paper);position:sticky;top:12px}
+.lens{display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid var(--ink)}
+.lens button{font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink);border:0;padding:12px;cursor:pointer;min-height:44px}
+.lens button[aria-selected="true"]{background:var(--yel)}
+.verdict{padding:14px 16px;display:grid;gap:2px;border-bottom:1.5px solid var(--ink)}
+.verdict b{font:400 26px/1.1 var(--f-display)}.verdict span{font:500 12px/1.5 var(--f-mono)}
+.verdict.bad{background:#b3261e;color:var(--paper)}.verdict.ok{background:var(--cha)}
+.out{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.out li{padding:10px 16px;border-bottom:1px solid #d8d2c2;font-size:14.5px;display:grid;gap:2px}
+.out li b{font:700 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.out li.okk b{color:#127a43}.out li.badd{background:#fbe3df}.out li.badd b{color:#b3261e}
+.out li small{font:500 11.5px/1.4 var(--f-mono);color:var(--gray)}
+/* stepper */
+.stepper{border:3px solid var(--ink);background:var(--paper);display:grid}
+.sctl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--ink);color:var(--paper);font:700 12px var(--f-mono);letter-spacing:.08em}
+.sctl button{background:var(--pnk);color:var(--paper)}
+.sctl button.sec{background:transparent;border:2px solid var(--paper)}
+.sctl button:disabled{opacity:.35;cursor:default}
+.lanes{display:grid;grid-template-columns:1fr 1fr}
+.lane{padding:18px;display:grid;gap:8px;align-content:start;min-height:200px}
+.lane+.lane{border-left:3px solid var(--ink)}
+.lane.rpt{background:#fbe3df}
+.lane .k{font:700 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.lane h3{font:400 clamp(22px,2.6vw,28px)/1.08 var(--f-display)}
+.lane p{margin:0;font-size:15.5px}
+.dots{list-style:none;margin:0;padding:10px 14px;display:flex;gap:6px;border-top:1.5px solid var(--ink)}
+.dots li{flex:1;height:6px;background:#d8d2c2;transition:background .3s}.dots li.on{background:var(--pnk)}
+/* clock */
+.clockbox{display:grid;gap:16px;border:3px solid var(--paper);padding:18px}
+.months{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.months button{font:700 12px var(--f-mono);letter-spacing:.06em;background:transparent;color:var(--paper);border:2px solid var(--paper);padding:10px 4px;cursor:pointer;min-height:44px}
+.months button[aria-pressed="true"]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.track{position:relative;height:16px;border:2px solid var(--paper);margin:8px 0 18px}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--cha),var(--yel) 50%,var(--pnk));transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.track span{position:absolute;top:20px;transform:translateX(-50%);font:700 11px var(--f-mono);color:var(--gray2)}
+.track span:last-child{transform:translateX(-100%)}
+.cread{display:grid;gap:4px;min-height:96px}
+.cread b{font:400 clamp(24px,3vw,34px)/1.05 var(--f-display);color:var(--cha)}
+.cread.end b{color:var(--pnk)}
+.cread span{max-width:66ch}
+.cards.ink .card{border-color:var(--ink)}.cards.ink .card .k{color:var(--pnk)}.cards.ink .card .lim{color:var(--gray);border-color:var(--gray)}
+@media (max-width:900px){.builder,.lanes{grid-template-columns:1fr}.lane+.lane{border-left:0;border-top:3px solid var(--ink)}.reading{position:static}}
+@media (max-width:620px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}.frow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.print{animation:none}.stamp,.track i,.dots li{transition:none}}
+/* brief 016: calendar hero, vote planner, lever board, concessions calculator, crash bars */
+.cal{max-width:400px;width:100%;justify-self:center;border:4px solid var(--paper);padding:18px;display:grid;gap:14px;background:#151513}
+.cal .lbl{font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gray2);display:flex;justify-content:space-between;gap:8px}
+.cal .lcd{background:#0d1a12;border:3px solid #2b2a27;padding:14px;text-align:right;font:700 clamp(46px,7vw,72px)/1 var(--f-mono);color:var(--ice);letter-spacing:-.02em;transition:color .4s}
+.cal .lcd small{font-size:.32em;margin-left:6px;letter-spacing:.06em}
+.cal .lcd.hot{color:var(--pnk)}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.days i{height:14px;background:#2b2a27;transition:background .2s}
+.days i.gone{background:var(--gray)}
+.days i.mk{background:var(--yel)}
+.days i.end{background:var(--pnk)}
+.days i.gone.mk,.days i.gone.end{outline:2px solid var(--paper);outline-offset:-2px}
+.keyd{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:500 11.5px/1.4 var(--f-mono)}
+.keyd li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}
+.keyd b{color:var(--yel)}
+.keyd li.e b{color:var(--pnk)}
+.cal .st{font:700 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cha);min-height:2.6em}
+.cal .st.hot{color:var(--pnk)}
+.cal .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.cal button{font:700 12px var(--f-mono);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:0;padding:10px 14px;cursor:pointer;min-height:40px}
+.cal button.sec{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+/* planner */
+.plan{border:3px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.plan .ctl{border-right:3px solid var(--ink);padding:18px;display:grid;gap:16px;align-content:start;background:var(--ink);color:var(--paper)}
+.plan .grp{display:grid;gap:6px}
+.plan .grp > b{font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gray2)}
+.plan .grp button{font:600 14.5px/1.3 var(--f-body);text-align:left;background:transparent;color:var(--paper);border:2px solid var(--paper);padding:9px 12px;cursor:pointer;min-height:44px}
+.plan .grp button[aria-pressed="true"]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.plan .res{display:grid;align-content:start;min-width:0}
+.plan .verdict{padding:16px 18px;display:grid;gap:4px;border-bottom:3px solid var(--ink)}
+.plan .verdict b{font:400 clamp(24px,3vw,32px)/1.05 var(--f-display)}
+.plan .verdict span{font:500 12.5px/1.5 var(--f-mono)}
+.plan .verdict.ok{background:var(--cha)}.plan .verdict.bad{background:#b3261e;color:var(--paper)}.plan .verdict.mid{background:var(--yel)}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:11px 18px;border-bottom:1.5px solid var(--ink);font-size:15px}
+.path li:last-child{border-bottom:0}
+.path li .d{font:700 11.5px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.path li.x{background:#fbe3df}.path li.x .d{color:#b3261e}
+.path li.y .d{color:#127a43}
+.path li.q{color:var(--gray)}
+.path li p{margin:0}
+/* levers */
+.lv{display:flex;gap:6px;flex-wrap:wrap}
+.lv span{font:700 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border:2px solid var(--ink);color:var(--gray2);border-color:#d8d2c2}
+.lv span.on{background:var(--ink);color:var(--cha);border-color:var(--ink)}
+.opts button .lvdot{display:inline-block;margin-left:6px;font:700 10px var(--f-mono);color:var(--pnk)}
+/* calculator */
+.calc{border:3px solid var(--paper);padding:18px;display:grid;gap:16px}
+.calc .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--paper)}
+.seg button{font:700 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--paper);border:0;padding:10px 14px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--yel);color:var(--ink)}
+.calc label{font:700 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gray2);display:grid;gap:6px;min-width:min(100%,280px);flex:1}
+.calc input[type=range]{width:100%;accent-color:var(--cha)}
+.calc output{font:700 13px var(--f-mono);color:var(--paper);letter-spacing:.04em;text-transform:none}
+.yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.yr{display:grid;gap:6px;align-content:end}
+.yr .stack{height:170px;display:flex;flex-direction:column-reverse;border:2px solid var(--paper)}
+.yr .stack i{display:block;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+.yr .stack .s1{background:var(--ice)}.yr .stack .s2{background:var(--pnk)}.yr .stack .s3{background:var(--cha)}
+.yr b{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gray2)}
+.yr span{font:500 11.5px/1.4 var(--f-mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 11.5px var(--f-mono)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.creadout{display:grid;gap:4px}
+.creadout b{font:400 clamp(22px,2.8vw,30px)/1.1 var(--f-display);color:var(--cha)}
+/* crash bars */
+.bars{display:grid;gap:10px;border:3px solid var(--ink);padding:18px;background:var(--paper)}
+.bar2{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:12px;align-items:center;font:500 13px var(--f-mono)}
+.bar2 .tr{height:18px;background:var(--paper2);position:relative;border:1.5px solid var(--ink)}
+.bar2 .tr i{position:absolute;top:0;bottom:0;left:0;background:#127a43;width:0;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.bar2.up .tr i{background:var(--pnk)}
+.bar2 b{text-align:right}
+@media (max-width:900px){.plan{grid-template-columns:1fr}.plan .ctl{border-right:0;border-bottom:3px solid var(--ink)}}
+@media (max-width:620px){.path li{grid-template-columns:1fr;gap:2px}.yrs{gap:6px}.yr .stack{height:130px}.bar2{grid-template-columns:86px minmax(0,1fr) 56px;font-size:12px}}
+@media (prefers-reduced-motion: reduce){.yr .stack i,.bar2 .tr i,.days i{transition:none}}
+</style>
+<style id="infera-house-nav">
+.hf-strip{position:relative;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));background:#06060a;color:#fbf7eb;font:700 10.5px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid rgba(168,162,152,.15)}
+.hf-strip a{color:#fbf7eb;text-decoration:none;border:0}
+.hf-strip a:hover,.hf-strip a:focus-visible{color:#c8ff1e}
+.hf-strip .hf-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8ff1e;margin-right:8px;vertical-align:middle}
+.hf-strip .hf-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hf-strip .hf-stamp{color:rgba(168,162,152,.75)}
+.hf-foot{background:#06060a;color:rgba(232,227,212,.85);padding:22px max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(168,162,152,.15);font:700 10.5px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.hf-foot .hf-row{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.hf-foot a{color:rgba(232,227,212,.85);text-decoration:none;border:0}
+.hf-foot a:hover,.hf-foot a:focus-visible{color:#c8ff1e}
+.hf-foot .hf-disc{max-width:1280px;margin:12px auto 0;font-weight:400;letter-spacing:.06em;text-transform:none;color:rgba(168,162,152,.75)}
+@media (max-width:720px){.hf-strip .hf-stamp{display:none}.hf-strip .hf-links{gap:14px}}
+</style>
+<style>
+/* brief 017: notice clock, record replay, notice chain, end card */
+:root{--th-money:#0a8f6c;--th-records:#4f5fc4;--th-clocks:#9b4dbf}
+.endcard{background:var(--ink);color:var(--paper);padding:22px 20px;display:grid;gap:14px}
+.endcard .k{font:700 10.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:#f2b8b0}
+.endcard .qq{font:400 clamp(22px,2.6vw,30px)/1.2 var(--f-display);margin:0}
+.endcard .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.endcard .next a{display:block;background:#26231f;border-top:3px solid var(--c);padding:12px;color:var(--paper);text-decoration:none;font-size:16px;line-height:1.3}
+.endcard .next a:hover,.endcard .next a:focus-visible{background:#34302a}
+.endcard .next .t{display:block;font:700 10px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:6px;filter:brightness(1.7)}
+.endcard .next .s{display:block;font:500 11px/1.4 var(--f-mono);color:#c9bfae;margin-top:6px}
+.check label{cursor:pointer}
+@media (max-width:900px){.endcard .next{grid-template-columns:1fr}}
+</style>
+</head>
+<nav class="hf-strip" id="infera-nav-strip" aria-label="Site">
+  <a href="index.html"><span class="hf-dot"></span>INFERA · THE MECHANISM SERIES</a>
+  <div class="hf-links">
+    <a href="index.html">&larr; All Episodes</a>
+    <a href="briefs/index.html">Mechanism Briefs</a>
+    <span class="hf-stamp">BRIEF № 017 · DEC 18, 2026</span>
+  </div>
+</nav>
+<header class="band dark" data-no-plate>
+  <div class="wrap">
+    <div class="stageno"><span class="tag">Mechanism Brief № 017</span><span>Dec. 18, 2026</span><span>~8 min</span><span>Clocks · Records · who has to tell you</span></div>
+    <div class="hero">
+      <div style="display:grid;gap:20px">
+        <h1 class="ab h-xl">Who Tells <span class="hl-y">the Claimant</span></h1>
+        <p class="lede">Since early December, attackers have hit the unemployment systems of at least 17 states. Portals went dark, and an unnamed official told the Associated Press that someone was changing claimants' email addresses and bank details. Two weeks on, two states have begun telling specific people their records were exposed. Of the other three states we checked, none has said it told anyone yet. This brief lays out who has to tell claimants, how fast, and what lets them wait.</p>
+      </div>
+      <figure class="cal" aria-label="Maryland's public disclosure clock for the BEACON incident, counted from Dec. 8, 2026">
+        <div class="lbl"><span>Maryland · BEACON</span><span>Day zero: Dec. 8?</span></div>
+        <div class="lcd" id="lcd" aria-live="polite">10<small>DAYS</small></div>
+        <div class="days" id="days" aria-hidden="true"></div>
+        <ul class="keyd">
+          <li><b>Dec. 8</b><span>Portal taken offline</span></li>
+          <li><b>Dec. 29</b><span>21 days: written report due to the state security office</span></li>
+          <li class="e"><b>Jan. 8</b><span>Public notice, if the Dec. 29 report is the final one and nothing is held back</span></li>
+        </ul>
+        <div class="st" id="calst">Days since the portal went offline.</div>
+        <div class="ctl"><button type="button" id="runcal">Run the clock</button><button type="button" id="resetcal" class="sec">Today</button></div>
+        <figcaption class="src">Timelines from Maryland's Guidelines for the Public Disclosure of Cybersecurity Incidents (2022). Using Dec. 8 as day zero is our assumption; the state has not said when it first detected the attack. <span class="chip inf">INFERENCE</span></figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat p2"><span class="n">17+</span><span class="l">States whose unemployment systems were hit starting about Dec. 4, per an unnamed government official who spoke to the AP <span class="chip rep">REPORTED</span></span></div>
+      <div class="stat"><span class="n">~66,000</span><span class="l">Connecticut claimants whose names, birth dates, bank and employer details were exposed, state officials said Dec. 17 <span class="chip rep">REPORTED</span></span></div>
+      <div class="stat"><span class="n">112</span><span class="l">People New Jersey says it notified that their personal information was compromised <span class="chip fact">FACT</span></span></div>
+      <div class="stat"><span class="n">0</span><span class="l">Breach notices reported in Maryland as of Dec. 18. Whether data was taken is still under investigation <span class="chip watch">WATCH</span></span></div>
+    </div>
+    <p class="src">Sources: Associated Press (Dec. 9 and 12), Stateline (Dec. 16), New Jersey Department of Labor (Dec. 10), Patch and CT Mirror (Dec. 14 and 17), WYPR (Dec. 17 and 18).</p>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="disclose">
+  <div class="wrap">
+    <div class="note">
+      <p><b>Read this first.</b> Some officials describe these attacks as AI-driven. This brief was researched and compiled with Claude, an AI model made by Anthropic, a company that makes the kind of AI tools such claims are about. Anthropic had no editorial role. The claims were checked by a second AI agent, also built on Claude, against the sources listed; final editorial judgment is Melophon's.</p>
+      <p style="margin-top:10px"><b>How AI was used is still a claim, not a finding we can show you.</b> Maryland's governor called it "a coordinated AI-driven cybersecurity incident." Kansas says its investigation "confirmed that artificial intelligence was used." Three private security firms described an "artificial intelligence-driven campaign" against government web servers, but did not say it reached unemployment systems. The reports we read cite no published evidence. The Labor Department statements we read do not mention AI. <span class="chip rep">REPORTED</span></p>
+      <p style="margin-top:10px">We could not open the Labor Department's Dec. 11 statement on its own site, so its words here come from news reports that quote it. <span class="chip watch">WATCH</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="record">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">01</span><span>Watch the record change</span></div>
+    <h2 id="record" class="ab h-l">Two weeks, <span class="hl-y">told</span> in pieces</h2>
+    <p class="p">No single agency has told this story from start to finish. It came out state by state, one release at a time. Play it back in order and watch what each new day added. Even the start date does not agree: New Jersey's own release puts its first move two days before the date an unnamed official gave the AP.</p>
+    <div class="replay">
+      <div class="ctl">
+        <div class="clock" id="rclock">DEC 2</div>
+        <small id="rcount">Step 1 of 12</small>
+        <button type="button" id="rnext">Next day</button>
+        <button type="button" id="rall" class="sec">Show all</button>
+      </div>
+      <ol class="feed" id="feed">
+        <li class="on now" data-d="DEC 2"><span class="d">Dec. 2 · evening</span><p>New Jersey takes its unemployment, disability, family leave and workers' compensation systems offline after the state homeland security office flags unusual activity on its sign-on servers. <span class="chip fact">FACT</span></p></li>
+        <li data-d="DEC 4"><span class="d">Dec. 4</span><p>Attacks on state unemployment systems begin, according to an unnamed government official who spoke to the AP. The official said the Labor Department learned of the attacks at a meeting with states. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 8"><span class="d">Dec. 8</span><p>Maryland takes its BEACON claims system offline after the vendor spots anomalies. The same day, Microsoft discloses a flaw in its IIS web server software. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 9"><span class="d">Dec. 9</span><p>The AP reports at least 17 states hit and at least 7 portals shut. Its source describes spikes in claims filed in the names of dead people and unusual changes to claimants' email and bank details. The Labor Department's inspector general says it is "aware" and acting. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 10"><span class="d">Dec. 10</span><p>New Jersey says it has notified 112 people whose personal information was compromised, and that no bank account information was exposed. <span class="chip fact">FACT</span></p></li>
+        <li data-d="DEC 11"><span class="d">Dec. 11</span><p>Claims Journal reports a Labor Department spokesman confirming an "open criminal investigation related to the incidents." Gov. Wes Moore declares Maryland's first state of emergency for a cyber incident. The President signs a security memorandum, NSPM-19, for federal agencies. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 12"><span class="d">Dec. 12</span><p>Social Security says it is "temporarily suspending connections with state unemployment insurance systems." A former Labor Department official says that is most likely to affect states' ability to verify new claims. In Connecticut, the labor department detects unusual account changes, Patch later reports. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 14"><span class="d">Dec. 14</span><p>Connecticut announces it shut ReEmployCT and says "some filer accounts were accessed." Three security firms describe an AI-driven campaign through the Microsoft flaw; one, Infrawatch, says more than 80 U.S. government servers were accessed. They name no victims. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 15"><span class="d">Dec. 15</span><p>Kansas says AI was used to get in, that it does not yet know whether personal information was accessed, and that it will notify anyone affected. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 16"><span class="d">Dec. 16</span><p>Stateline counts government platforms hit in at least 25 states, beyond unemployment alone. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 17"><span class="d">Dec. 17</span><p>Connecticut officials put the exposure at about 66,000 claimants and say the department is contacting them with credit monitoring. <span class="chip rep">REPORTED</span></p></li>
+        <li data-d="DEC 18"><span class="d">Dec. 18</span><p>Maryland opens phone, web form and in-person certification for existing claimants. Whether claimant data was taken is still under investigation. <span class="chip rep">REPORTED</span></p></li>
+      </ol>
+    </div>
+    <p class="src">NJ Department of Labor release (Dec. 10); AP via ABC News and KCRA (Dec. 9 and 12); Claims Journal (Dec. 11); Maryland Matters (Dec. 11 and 14); AP via WTAE (Dec. 14); CT Mirror (Dec. 14); KSHB (Dec. 15); Stateline (Dec. 16); Patch (Dec. 17); WYPR and The Daily Record (Dec. 17 and 18).</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="chain">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">02</span><span>Who has to tell whom</span></div>
+    <h2 id="chain" class="ab h-l">Four links, <span class="hl-p">one of them you</span></h2>
+    <p class="p">A breach of a state benefits system sets off several duties to tell someone. Only one of them runs to the claimant. Pick a link to see who tells, whom, how fast, and what lets them wait. We read Maryland's rules closely because its emergency made it the clearest test; other states' laws differ.</p>
+    <div class="picker">
+      <div class="opts" role="tablist" aria-label="Notice duties">
+        <button type="button" role="tab" aria-selected="true" aria-controls="chpanel" data-c="0">The state, to you<small>Breach notice law</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="chpanel" data-c="1">The state, to the public<small>Maryland disclosure rules</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="chpanel" data-c="2">The state, to Social Security<small>Data exchange terms</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="chpanel" data-c="3">Washington, to you<small>Federal agencies</small></button>
+      </div>
+      <div class="panel" role="tabpanel" id="chpanel" aria-live="polite">
+        <h3 id="chh">The state, to you</h3>
+        <div class="rules">
+          <div class="rule"><b>Who tells</b><p id="chw"></p></div>
+          <div class="rule"><b>How fast</b><p id="chf"></p></div>
+          <div class="rule"><b>What lets them wait</b><p id="chd"></p></div>
+          <div class="rule"><b>On the record</b><p id="chr"></p></div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="p">Maryland's breach law (State Government § 10-1305) requires a state unit to investigate and to notify people if misuse has occurred or is likely, as soon as reasonably practicable, after first notifying the Attorney General. Maryland's disclosure guidelines require a written report within 21 days and a public notice within 10 days of a final report, with delays allowed. Social Security's data exchange terms require states to report a suspected loss of its data and to notify people at their own cost if Social Security or a federal investigator requires it. We found no federal rule that makes the Labor Department tell claimants.</p></noscript>
+    <p class="src">Maryland Code, State Government § 10-1305; Maryland DoIT, Guidelines for the Public Disclosure of Cybersecurity Incidents, v1.0, Oct. 1, 2022; Maryland DoIT Public Incident Reports page; SSA Electronic Information Exchange Security Requirements and Procedures, v8.50, Oct. 10, 2019 (copy posted by Illinois HFS), section 5.9; Maryland Matters on NSPM-19 (Dec. 14). The "we found no federal rule" line is our reading of what we searched, not a legal opinion. <span class="chip inf">INFERENCE</span></p>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="told">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">03</span><span>Who has told, so far</span></div>
+    <h2 id="told" class="ab h-l">Saying <span class="hl-y">down</span> is not saying <span class="hl-p">taken</span></h2>
+    <p class="p">A notice that a website is offline tells you to wait. A breach notice tells you to act: freeze your credit, check the bank account on file. Here is where the five states we checked stand on the second kind, as of Dec. 18.</p>
+    <div class="tablewrap" style="border-color:var(--paper)"><table style="background:var(--ink);color:var(--paper)">
+      <thead><tr><th scope="col">State</th><th scope="col">What it says was exposed</th><th scope="col">Told the people affected?</th><th scope="col">Said where</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" style="background:#151513">Connecticut</th><td>About 66,000 claimants: names, birth dates, bank and employer details <span class="chip rep">REPORTED</span></td><td><span class="yes">YES</span> Contacting them and offering credit monitoring <span class="chip rep">REPORTED</span></td><td>News conference, Dec. 17; department page, Dec. 15</td></tr>
+        <tr><th scope="row" style="background:#151513">New Jersey</th><td>112 people's personal information; no bank account information <span class="chip fact">FACT</span></td><td><span class="yes">YES</span> Notified, with steps to freeze and watch credit <span class="chip fact">FACT</span></td><td>Department release, Dec. 10</td></tr>
+        <tr><th scope="row" style="background:#151513">Kansas</th><td>Unknown whether personal information was accessed <span class="chip rep">REPORTED</span></td><td><span class="part">PENDING</span> Says it will notify anyone affected</td><td>State release, as reported by KSHB, Dec. 15</td></tr>
+        <tr><th scope="row" style="background:#151513">Maryland</th><td>Still under investigation <span class="chip rep">REPORTED</span></td><td><span class="no">NONE REPORTED</span> Updates go on a FAQ page</td><td>WYPR, Dec. 17 and 18</td></tr>
+        <tr><th scope="row" style="background:#151513">Wisconsin</th><td>Took its portal offline "to protect claimants' information" <span class="chip rep">REPORTED</span></td><td><span class="no">NONE REPORTED</span></td><td>Governor's spokesperson to the AP, Dec. 9</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">The other 12 states on Stateline's list of 17 (Maine, Michigan, Mississippi, Missouri, Ohio, Pennsylvania, South Carolina, South Dakota, Texas, Utah, Virginia and Wyoming) were not checked one by one for this brief. <span class="chip watch">WATCH</span></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="gap">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">04</span><span>The weak link</span></div>
+    <h2 id="gap" class="ab h-l">A notice goes to <span class="hl-y">the address on file</span></h2>
+    <p class="p">Maryland's law says a notice goes to the most recent mailing address or phone number in the agency's records, or to the email on file if the person agreed to email notice or the agency does its business mainly online. If more than 175,000 people are affected, or notice would cost more than $100,000, the agency can instead email, post on its website and tell the media. The AP's source described unusual changes to claimants' email and bank details. Put those facts together and a problem appears: if an attacker changed your email on file, an emailed notice could go to the attacker. A letter to your home address would still reach you, unless that was changed too. We do not know whether any state is using contact details that may have been changed, and no state has said. <span class="chip inf">INFERENCE</span></p>
+    <p class="p">Social Security's cutoff adds a second gap. A former Labor Department official told the AP it is most likely to affect states' ability to verify new claims, though some states can verify other ways. Connecticut warns new filers of delays, and Maryland says new claimants still cannot apply. <span class="chip rep">REPORTED</span> The people who lost a job this month may be the ones the system cannot hear from yet. <span class="chip inf">INFERENCE</span></p>
+    <div class="sides">
+      <div class="side">
+        <h3>The case for waiting</h3>
+        <ul>
+          <li>The law lets an agency hold a notice while it learns who was affected, so people are not told to act on a guess. <span class="chip fact">FACT</span></li>
+          <li>A criminal investigation is open, and the rules allow a delay if notice would get in its way. <span class="chip fact">FACT</span></li>
+          <li>Criminals pose as the agency. Connecticut's commissioner warned of exactly that, and a flood of early notices gives them cover. <span class="chip rep">REPORTED</span></li>
+        </ul>
+      </div>
+      <div class="side">
+        <h3>The case for telling now</h3>
+        <ul>
+          <li>The fraud described, changed bank details, pays out fast. A claimant who checks their account today can stop a diverted payment. <span class="chip inf">INFERENCE</span></li>
+          <li>Two states have already shown it can be done within days: New Jersey within about a week of going offline, Connecticut within days of shutting down. <span class="chip rep">REPORTED</span></li>
+          <li>Maryland's public incident page, when we last saw a copy of it, listed no report after August 2023. <span class="chip fact">FACT</span> A page that stays empty gives claimants nothing to go on. <span class="chip inf">INFERENCE</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="src">This is a disagreement about values, how to weigh accuracy against speed, more than about facts. Both sides accept the same record. The Maryland page was read from a stored copy dated Nov. 24, 2026.</p>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="act">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">05</span><span>If you file in an affected state</span></div>
+    <h2 id="act" class="ab h-m">What the states themselves advise</h2>
+    <p class="p">These are the states' own suggestions, not ours. Tick any you have done.</p>
+    <ul class="check">
+      <li><input type="checkbox" id="c1" aria-describedby="c1t"><label for="c1"><b>Contact your bank about fraud alerts</b> <span id="c1t">Connecticut officials suggest it; the fraud the AP's source described was changes to bank and email details. <span class="chip rep">REPORTED</span></span></label></li>
+      <li><input type="checkbox" id="c2" aria-describedby="c2t"><label for="c2"><b>Freeze your credit</b> <span id="c2t">Connecticut officials name Equifax, Experian and TransUnion; New Jersey gave freeze steps to the people it notified. <span class="chip rep">REPORTED</span></span></label></li>
+      <li><input type="checkbox" id="c3" aria-describedby="c3t"><label for="c3"><b>Treat texts about your claim with care</b> <span id="c3t">Connecticut says it does not text about specific claims or handle accounts through social media, and warns that criminals pose as the department. <span class="chip rep">REPORTED</span></span></label></li>
+      <li><input type="checkbox" id="c4" aria-describedby="c4t"><label for="c4"><b>Look for paper mail from your state</b> <span id="c4t">This one is ours, not a state's: if the email on file was changed, a letter may be the notice that still reaches you. <span class="chip inf">INFERENCE</span></span></label></li>
+    </ul>
+    <p class="prog" id="prog" aria-live="polite">0 of 4 done</p>
+    <p class="src">Patch (Dec. 17); Connecticut Department of Labor recovery page (Dec. 15); NJ Department of Labor (Dec. 10); AP (Dec. 9). Not legal or financial advice. Your ticks stay on this device.</p>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="calls">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">06</span><span>Calls we will score</span></div>
+    <h2 id="calls" class="ab h-l">Written down <span class="hl-y">before</span> we know</h2>
+    <p class="p">Four predictions, made on Dec. 18, 2026. We will score each on its date and add the result to this page, right or wrong.</p>
+    <div class="cards">
+      <div class="card"><div class="k">Call 1 · score Jan. 8, 2027 · likely, about 65%</div><h3>No public Maryland incident report yet</h3><p>Maryland's Public Incident Reports page will not list a report on the BEACON attack by Jan. 8. The rules allow a delay during a criminal investigation, and one is open.</p><p class="lim">What would prove us wrong: a BEACON report on that page by Jan. 8. <span class="chip inf">INFERENCE</span></p></div>
+      <div class="card"><div class="k">Call 2 · score Jan. 31, 2027 · likely, about 75%</div><h3>A third state gives a count</h3><p>At least one state besides Connecticut and New Jersey will publicly say how many claimants had personal information exposed.</p><p class="lim">What would prove us wrong: no such count from any other state by Jan. 31. <span class="chip inf">INFERENCE</span></p></div>
+      <div class="card"><div class="k">Call 3 · score Jan. 31, 2027 · likely, about 70%</div><h3>No federal list of states</h3><p>The Labor Department will not publish its own list of the states whose unemployment systems were hit.</p><p class="lim">What would prove us wrong: a department release or page naming the states. <span class="chip inf">INFERENCE</span></p></div>
+      <div class="card"><div class="k">Call 4 · score Jan. 31, 2027 · likely, about 70%</div><h3>The AI claim stays a claim</h3><p>No state or federal agency will publish evidence of how AI was used in the unemployment attacks, such as a forensic report or a detailed technical advisory.</p><p class="lim">What would prove us wrong: a published report or advisory tying specific AI tools or methods to these attacks. <span class="chip inf">INFERENCE</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ties">
+  <div class="wrap">
+    <div class="stageno"><span class="tag">07</span><span>Where else this runs</span></div>
+    <div class="endcard">
+      <div class="k">The question this brief cannot answer yet</div>
+      <p class="qq">If someone changed the email on your benefits account, how would the state reach you to say so? <span class="chip inf">INFERENCE</span></p>
+      <div class="next">
+        <a href="brief-nobody-is-coming-to-patch-it.html" style="--c:var(--th-clocks)"><span class="t">Who can reach the machines · Brief 012</span>Nobody Is Coming to Patch It<span class="s">Live · attacks through systems open to the internet</span></a>
+        <a href="who-pays-for-the-scam.html" style="--c:var(--th-money)"><span class="t">Who carries the loss · The Second Alarm</span>Who Pays for the Scam<span class="s">Live · when money goes to the wrong account</span></a>
+        <a href="field-notes/31-the-150-day-clock.html" style="--c:var(--th-records)"><span class="t">Another clock few people see · Field Note 31</span>The 150-Day Clock<span class="s">Live · deadlines that decide who gets heard</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="src">
+  <div class="wrap">
+    <h2 id="src" class="ab h-m">Sources · evidence through Dec. 18, 2026</h2>
+    <ol class="sources">
+      <li><a href="https://abcnews.com/US/wireStory/ai-attacks-hit-17-states-unemployment-systems-7-138804384">AP, AI attacks hit at least 17 states' unemployment systems, Dec. 9, 2026</a></li>
+      <li><a href="https://www.kcra.com/article/ssa-cuts-state-unemployment-connections-amid-cyberattacks/74685274">AP via KCRA, Social Security cuts off some computer connections from states, Dec. 12, 2026</a></li>
+      <li><a href="https://www.wtae.com/article/microsoft-flaw-government-agencies-cyberattacks/74702278">AP via WTAE, Hackers exploited Microsoft flaw to target government agencies, Dec. 14, 2026</a></li>
+      <li><a href="https://www.claimsjournal.com/news/national/2026/12/11/341772.htm">Claims Journal, Labor Department confirms open criminal investigation, Dec. 11, 2026</a></li>
+      <li><a href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident">The Record, Labor Department coordinating with states, Dec. 11, 2026</a></li>
+      <li><a href="https://www.nj.gov/labor/lwdhome/press/2026/20261210_cybersecurity_incident.shtml">New Jersey Department of Labor, cybersecurity incident update, Dec. 10, 2026</a></li>
+      <li><a href="https://ctmirror.org/2026/12/14/cyber-attack-knocks-cts-jobless-system-off-line/">CT Mirror, Cyber attack knocks CT's jobless system off line, Dec. 14, 2026</a></li>
+      <li><a href="https://portal.ct.gov/dol/knowledge-base/articles/reemployct-cyberattack-recovery">Connecticut Department of Labor, ReEmployCT cyberattack recovery, Dec. 15, 2026</a></li>
+      <li><a href="https://patch.com/connecticut/across-ct/ct-officials-urge-residents-prepare-cyberattacks-66k-accounts-compromised">Patch, CT officials urge residents to prepare as 66K accounts compromised, Dec. 17, 2026</a></li>
+      <li><a href="https://www.kshb.com/news/local-news/kansas-unemployment-system-cyber-attack-contained-ai-used-to-breach-system-state-says">KSHB, Kansas says AI was used to breach system, Dec. 15, 2026</a></li>
+      <li><a href="https://marylandmatters.org/2026/12/11/moore-declares-state-of-emergency-following-ai-attack-on-unemployment-insurance-site/">Maryland Matters, Moore declares state of emergency, Dec. 11, 2026</a></li>
+      <li><a href="https://marylandmatters.org/2026/12/14/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/">Maryland Matters, Trump directs agencies to act on cyber gaps (NSPM-19), Dec. 14, 2026</a></li>
+      <li><a href="https://www.wypr.org/wypr-news/2026-12-17/maryland-unemployment-claimants-unable-to-certify-following-cyberattack-agency-requests-more-staff">WYPR, Maryland claimants unable to certify, Dec. 17, updated Dec. 18, 2026</a></li>
+      <li><a href="https://thedailyrecord.com/2026/12/18/unemployment-cyberattack-wes-moore-maryland">The Daily Record, Maryland creates alternative system for claims, Dec. 18, 2026</a></li>
+      <li><a href="https://stateline.org/2026/12/16/beset-by-cyberattacks-outgunned-states-brace-for-an-ai-crisis">Stateline, Beset by cyberattacks, outgunned states brace for an AI crisis, Dec. 16, 2026</a></li>
+      <li><a href="https://mgaleg.maryland.gov/2026RS/Statute_Web/gsg/10-1305.pdf">Maryland Code, State Government § 10-1305</a></li>
+      <li><a href="https://doit.maryland.gov/policies/ci/Pages/guidelines-for-the-public-disclosure-of-cybersecurity-incidents.aspx">Maryland DoIT, Guidelines for the Public Disclosure of Cybersecurity Incidents, Oct. 1, 2022</a></li>
+      <li><a href="https://doit.maryland.gov/About-DoIT/Offices/Office-of-Security-Management/MD-ISAC/Pages/Public-Incident-Reports.aspx">Maryland DoIT, Public Incident Reports (stored copy, Nov. 24, 2026)</a></li>
+      <li><a href="https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/ieafattachment4tssrv850final10022019.pdf">SSA, Electronic Information Exchange Security Requirements and Procedures, v8.50, Oct. 10, 2019 (copy posted by Illinois HFS), section 5.9</a></li>
+    </ol>
+    <footer class="colo">
+      <span>Labels: FACT = primary document or two independent outlets · REPORTED = one outlet or a party's own claim · ALLEGED = an accusation not yet proven · INFERENCE = Infera's reasoning · WATCH = open.</span>
+      <span>Researched and compiled with Claude (Anthropic). Final editorial judgment: Melophon.</span>
+      <span>© 2026 Infera · All rights reserved · Not investment, legal, or safety advice · Corrections: infera@melophon.com</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Notice clock: Dec. 8, 2026 (day zero, our assumption) to Jan. 8, 2027 */
+  var start = new Date(2026, 11, 8), total = 31, mk = 21;
+  var lcd = document.getElementById('lcd'), days = document.getElementById('days'), st = document.getElementById('calst');
+  if (lcd && days) {
+    for (var i = 0; i <= total; i++) { var c = document.createElement('i'); if (i === mk) c.className = 'mk'; if (i === total) c.className = 'end'; days.appendChild(c); }
+    var cells = days.children, timer = null;
+    function show(n) {
+      n = Math.max(0, Math.min(n, total + 5));
+      for (var j = 0; j < cells.length; j++) cells[j].classList.toggle('gone', j <= n);
+      lcd.innerHTML = n + '<small>DAYS</small>';
+      lcd.classList.toggle('hot', n >= mk);
+      st.classList.toggle('hot', n >= mk);
+      st.textContent = n < mk ? 'Day ' + n + '. The written report is due on day 21.' : (n < total ? 'Day ' + n + '. The report is due or past due; a public notice can follow within 10 days of a final report.' : 'Day ' + n + '. The latest a notice posts if nothing was delayed. The rules allow delay for a criminal investigation.');
+    }
+    function today() { var n = Math.floor((Date.now() - start.getTime()) / 86400000); show(n); }
+    today();
+    document.getElementById('runcal').addEventListener('click', function(){
+      clearInterval(timer);
+      if (reduce) { show(total); return; }
+      var n = 0; show(0); timer = setInterval(function(){ n++; show(n); if (n >= total) clearInterval(timer); }, 110);
+    });
+    document.getElementById('resetcal').addEventListener('click', function(){ clearInterval(timer); today(); });
+  }
+  /* Record replay */
+  var feed = document.getElementById('feed');
+  if (feed) {
+    var items = feed.querySelectorAll('li'), k = 0, clock = document.getElementById('rclock'), count = document.getElementById('rcount'), nx = document.getElementById('rnext');
+    function step(to) {
+      k = to;
+      for (var j = 0; j < items.length; j++) { items[j].classList.toggle('on', j <= k); items[j].classList.toggle('now', j === k); }
+      clock.textContent = items[k].getAttribute('data-d');
+      count.textContent = 'Step ' + (k + 1) + ' of ' + items.length;
+      nx.textContent = k >= items.length - 1 ? 'Start over' : 'Next day';
+    }
+    nx.addEventListener('click', function(){ step(k >= items.length - 1 ? 0 : k + 1); });
+    document.getElementById('rall').addEventListener('click', function(){ for (var j = 0; j < items.length; j++) items[j].classList.add('on'); items[k].classList.remove('now'); k = items.length - 1; items[k].classList.add('now'); clock.textContent = 'DEC 18'; count.textContent = 'All ' + items.length + ' steps'; nx.textContent = 'Start over'; });
+    step(0);
+  }
+  /* Notice chain */
+  var C = [
+    { h: 'The state, to you',
+      w: 'The state agency that holds your record. In Maryland, State Government section 10-1305 requires a unit to investigate a breach and notify you if misuse has occurred or is likely. FACT',
+      f: 'As soon as reasonably practicable after a prompt investigation. It must tell the Attorney General first and, for most state agencies, the state IT department. Notice goes by letter or phone to the latest contact in its records, or by email if you agreed to email notice or the agency works mainly online. FACT',
+      d: 'A law enforcement agency deciding notice would impede a criminal investigation, or time to learn the scope and who was affected. Data encrypted with its key still safe needs no notice at all. FACT',
+      r: 'Connecticut and New Jersey have begun telling people. Maryland says it is still investigating. Other states\' laws differ; we read Maryland\'s. REPORTED' },
+    { h: 'The state, to the public',
+      w: 'Maryland\'s Office of Security Management, which publishes incident reports on the state IT department\'s website under guidelines set in 2022. FACT',
+      f: 'The agency files a written report within 21 days of finding a reportable incident. A public notice follows within 10 days of the final report, or a preliminary notice if the report is delayed. FACT',
+      d: 'Publication can wait if it would impede a criminal investigation, hurt recovery, help the attackers, or clash with breach notice rules. FACT',
+      r: 'When we last saw a copy of the page (Nov. 24, 2026), it listed no report after Aug. 11, 2023. Our first call below is scored against it. WATCH' },
+    { h: 'The state, to Social Security',
+      w: 'A state that pulls data from Social Security to check claims. Under the agency\'s data exchange security terms, the state reports any suspected loss of personal information to Social Security. FACT',
+      f: 'Through the state\'s own security official, who contacts Social Security; if those contacts cannot be reached within one hour, the state calls the agency\'s national network center. FACT',
+      d: 'Nothing in the terms we read. If Social Security or a federal investigator decides people must be told, the state notifies them and pays the cost. FACT',
+      r: 'On Dec. 12 Social Security cut its connections with state unemployment systems as a precaution. We read a 2019 version of the terms; the current one may differ. WATCH' },
+    { h: 'Washington, to you',
+      w: 'No one, as far as we found. We found no federal rule that makes the Labor Department or Social Security tell claimants about a breach of a state system. INFERENCE',
+      f: 'Not set. A Labor Department spokesman confirmed an open criminal investigation, and the department has not named the affected states in anything we read. REPORTED',
+      d: 'The investigation itself. NSPM-19, signed Dec. 11, asks agencies to update incident plans and directs the Attorney General and agencies to update policies that encourage companies to share incident information; the summary we read says nothing about telling affected people. REPORTED',
+      r: 'The federal duties we found run to Washington, not to you. States report up, and unless Social Security or an investigator steps in, the decision to notify people stays with the state. INFERENCE' }
+  ];
+  var tabs = document.querySelectorAll('.opts [data-c]');
+  function chip(t) { var m = t.match(/ (FACT|REPORTED|INFERENCE|WATCH)$/); if (!m) return t; var cls = { FACT: 'fact', REPORTED: 'rep', INFERENCE: 'inf', WATCH: 'watch' }[m[1]]; return t.slice(0, -m[0].length) + ' <span class="chip ' + cls + '">' + m[1] + '</span>'; }
+  function pick(n) {
+    for (var j = 0; j < tabs.length; j++) { tabs[j].setAttribute('aria-selected', j === n ? 'true' : 'false'); tabs[j].tabIndex = j === n ? 0 : -1; }
+    var c = C[n]; document.getElementById('chh').textContent = c.h;
+    document.getElementById('chw').innerHTML = chip(c.w); document.getElementById('chf').innerHTML = chip(c.f);
+    document.getElementById('chd').innerHTML = chip(c.d); document.getElementById('chr').innerHTML = chip(c.r);
+  }
+  for (var t = 0; t < tabs.length; t++) (function(n){
+    tabs[n].addEventListener('click', function(){ pick(n); });
+    tabs[n].addEventListener('keydown', function(e){ var m = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0); if (m) { e.preventDefault(); var x = (n + m + tabs.length) % tabs.length; pick(x); tabs[x].focus(); } });
+  })(t);
+  if (tabs.length) pick(0);
+  /* Checklist, kept on this device */
+  var boxes = document.querySelectorAll('.check input'), prog = document.getElementById('prog'), KEY = 'brief017-check';
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function upd() { var d = 0; for (var j = 0; j < boxes.length; j++) { boxes[j].parentNode.classList.toggle('done', boxes[j].checked); if (boxes[j].checked) d++; } prog.textContent = d + ' of ' + boxes.length + ' done'; }
+  for (var b = 0; b < boxes.length; b++) { boxes[b].checked = !!saved[boxes[b].id]; boxes[b].addEventListener('change', function(){ saved[this.id] = this.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} upd(); }); }
+  upd();
+})();
+</script>
+
+<nav class="hf-foot" id="infera-nav-footer" aria-label="Series">
+  <div class="hf-row"><a href="briefs/index.html">&larr; Mechanism Briefs</a> <span aria-hidden="true">·</span> <a href="index.html">Series Home</a> <span aria-hidden="true">·</span> <a href="brief-whoever-holds-the-calendar.html" rel="prev">Prev · Brief № 016</a>  <span aria-hidden="true">·</span> <a href="legal.html">Legal · Privacy</a> <span aria-hidden="true">·</span> <span>infera@melophon.com</span></div>
+  <p class="hf-disc">© 2026 Infera · All rights reserved · Not investment, legal, or safety advice · Corrections: infera@melophon.com</p>
+</nav>
+<style id="infera-legal-footer">
+.legal-footer{
+  background:#06060a; color:rgba(168,162,152,.75);
+  font-family:'Inter', system-ui, sans-serif; font-size:11.5px; line-height:1.55;
+  padding:32px 6vw 36px;
+  border-top:1px solid rgba(168,162,152,.12);
+}
+.legal-footer .lf-inner{max-width:1280px; margin:0 auto}
+.legal-footer .lf-top{
+  display:grid; grid-template-columns:1fr auto; gap:24px 32px;
+  padding-bottom:14px; border-bottom:1px solid rgba(168,162,152,.08);
+  margin-bottom:14px;
+}
+.legal-footer .lf-brand{
+  font-family:'JetBrains Mono', ui-monospace, monospace;
+  font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#fbf7eb; font-weight:700;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.legal-footer .lf-brand b{color:#c8ff1e; font-family:inherit; font-weight:700}
+.legal-footer .lf-brand em{font-family:'Instrument Serif', Georgia, serif; font-style:italic; color:rgba(251,247,235,.7); letter-spacing:.02em; text-transform:none; font-size:12.5px; font-weight:400}
+.legal-footer .lf-brand .sep{color:rgba(168,162,152,.4)}
+.legal-footer .lf-tag{font-family:'JetBrains Mono', ui-monospace, monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:rgba(168,162,152,.5); font-weight:700; padding:3px 8px; border:1px solid rgba(168,162,152,.18); white-space:nowrap}
+.legal-footer .lf-disclaim{
+  font-size:11.5px; line-height:1.6; max-width:none; color:rgba(168,162,152,.62);
+}
+.legal-footer .lf-disclaim strong{color:rgba(232,227,212,.9); font-family:'JetBrains Mono', ui-monospace, monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; padding-right:6px}
+.legal-footer .lf-disclaim em{font-family:'Instrument Serif', Georgia, serif; font-style:italic; color:rgba(232,227,212,.78); font-weight:400}
+.legal-footer .lf-disclaim a{color:rgba(200,255,30,.85); text-decoration:underline; text-underline-offset:2px}
+.legal-footer .lf-row{margin-bottom:8px}
+
+.legal-footer details.lf-more{margin-top:8px; padding:0}
+.legal-footer details.lf-more summary{
+  cursor:pointer; list-style:none;
+  font-family:'JetBrains Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:#c8ff1e; font-weight:700;
+  display:inline-flex; align-items:center; gap:8px; padding:5px 0;
+}
+.legal-footer details.lf-more summary::-webkit-details-marker{display:none}
+.legal-footer details.lf-more summary::before{content:"▸"; transition:transform .2s; display:inline-block}
+.legal-footer details.lf-more[open] summary::before{transform:rotate(90deg)}
+.legal-footer details.lf-more .lf-fullnotice{margin-top:10px; padding:14px 16px; background:rgba(255,255,255,.02); border-left:2px solid rgba(200,255,30,.3); font-size:11px; line-height:1.65}
+.legal-footer details.lf-more .lf-fullnotice p{margin-bottom:8px; color:rgba(168,162,152,.7)}
+
+.legal-footer .lf-links{
+  display:flex; flex-wrap:wrap; gap:0 18px;
+  padding-top:14px; border-top:1px dashed rgba(168,162,152,.12);
+  font-family:'JetBrains Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:700;
+}
+.legal-footer .lf-links a{color:rgba(168,162,152,.65); text-decoration:none; padding:5px 0; transition:color .18s}
+.legal-footer .lf-links a:hover{color:#c8ff1e}
+.legal-footer .lf-links .lf-sep{color:rgba(168,162,152,.25)}
+
+.legal-footer .lf-tail{margin-top:14px; padding-top:12px; border-top:1px dashed rgba(168,162,152,.08); font-family:'JetBrains Mono', ui-monospace, monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:rgba(168,162,152,.45); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; font-weight:700}
+.legal-footer .lf-tail em{font-family:'Instrument Serif', Georgia, serif; font-style:italic; color:rgba(168,162,152,.55); letter-spacing:.02em; text-transform:none; font-size:11px; font-weight:400}
+
+@media (max-width:780px){
+  .legal-footer .lf-top{grid-template-columns:1fr}
+  .legal-footer{padding:26px 5vw 30px; font-size:11px}
+}
+@media (prefers-reduced-motion: reduce){
+  .legal-footer details.lf-more summary::before{transition:none}
+}
+
+.legal-footer .lf-infra{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 14px 12px; margin-bottom:14px;
+  background:rgba(200,255,30,.04); border:1px solid rgba(200,255,30,.18); border-left:3px solid rgba(200,255,30,.6);
+  font-family:'JetBrains Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:700;
+}
+.legal-footer .lf-infra .lf-infra-lbl{color:rgba(200,255,30,.85); display:inline-flex; align-items:center; gap:8px; padding-right:6px; border-right:1px solid rgba(200,255,30,.22)}
+.legal-footer .lf-infra .lf-infra-lbl::before{content:""; width:6px; height:6px; background:rgba(200,255,30,.85); border-radius:50%}
+.legal-footer .lf-infra a{color:rgba(232,227,212,.78); text-decoration:none; padding:4px 0; transition:color .15s}
+.legal-footer .lf-infra a:hover{color:#c8ff1e}
+.legal-footer .lf-infra .lf-sep{color:rgba(168,162,152,.3)}
+@media (max-width:560px){
+  .legal-footer .lf-infra{font-size:9px; gap:8px; padding:8px 10px 10px}
+}
+</style>
+
+<aside class="legal-footer" role="contentinfo" aria-label="Legal notices and copyright">
+  <div class="lf-inner">
+      <nav class="lf-infra" aria-label="Infrastructure links">
+        <span class="lf-infra-lbl">More from Infera</span>
+        <a href="systems-atlas.html">Systems Atlas</a><span class="lf-sep">·</span>
+        <a href="claims-atlas.html">Claims Atlas</a><span class="lf-sep">·</span>
+        <a href="case-file.html">Your Case File</a><span class="lf-sep">·</span>
+        <a href="founding.html">Founding 500</a><span class="lf-sep">·</span>
+        <a href="field-notes/index.html">Field Notes</a><span class="lf-sep">·</span>
+        <a href="index.html#about">About</a>
+      </nav>
+
+    <div class="lf-top">
+      <div class="lf-brand">
+        <span>© 2026 <b>Infera</b></span>
+        <span class="sep">·</span>
+        <span>All rights reserved</span>
+        <span class="sep">·</span>
+        <em>The Mechanism Series™</em>
+      </div>
+      <div class="lf-tag">Independent · Reader-supported · No advertising</div>
+    </div>
+
+    <div class="lf-disclaim">
+      <div class="lf-row"><strong>Editorial</strong> This site is journalism, opinion, and analysis, <em>not legal, medical, financial, tax, political, or investment advice</em>. Confidence stamps and provenance badges reflect our editorial assessment of evidentiary weight, not guarantees. Modeled estimates and speculative scenarios are explicitly labeled.</div>
+      <div class="lf-row"><strong>Sources</strong> External links and figures are current as of publication date and may have changed. When a primary filing requires navigation or records request, the specific filing is named in the source label.</div>
+      <div class="lf-row"><strong>No warranty</strong> Site provided &ldquo;as is&rdquo; without warranties of any kind. To the maximum extent permitted by law, Infera disclaims liability for indirect, incidental, or consequential damages from use of this site or reliance on its content.</div>
+      <div class="lf-row"><strong>Trademarks</strong> &ldquo;Infera,&rdquo; &ldquo;The Mechanism Series,&rdquo; and the visual chassis are trademarks of Infera. All other names, logos, and brands belong to their respective owners and appear under fair use for commentary, criticism, news reporting, and research. References imply no endorsement, sponsorship, or affiliation.</div>
+      <div class="lf-row"><strong>Subjects</strong> Any person, entity, or official named may submit a request for correction or right of response to <a href="mailto:infera@melophon.com">infera@melophon.com</a>. We review every such request within five business days.</div>
+
+      <details class="lf-more">
+        <summary>Full notices · copyright, terms, privacy, DMCA, governing law</summary>
+        <div class="lf-fullnotice">
+          <p><strong style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fbf7eb">Copyright.</strong> © 2026 Infera. The editorial text, original research, interactive components, motion design, visual identity, data visualizations, and chassis (echo dots, provenance layer, evidence mode, chapter rails, claims atlas format, systems atlas format) are protected under U.S. and international copyright. Permitted reuse without separate permission: linking, quoting up to 250 words with attribution, embedding in non-commercial education. Republication, translation, commercial use, or re-rendering of visualizations requires written permission, usually granted free: <a href="mailto:infera@melophon.com">infera@melophon.com</a>.</p>
+          <p><strong style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fbf7eb">Privacy.</strong> No cookies and no cross-site tracking: page visits are counted in aggregate by Cloudflare Web Analytics, a cookieless tool that does not track individual visitors. No Google Analytics, no Meta Pixel, no advertising cookies. First-party browser local-storage is used for persona memory, reading log, and evidence-mode preference, none transmitted. Subscriber emails are kept privately by Melophon and never sold. Reader rights under GDPR and CCPA are honored: <a href="mailto:infera@melophon.com">infera@melophon.com</a>.</p>
+          <p><strong style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fbf7eb">DMCA.</strong> Send notices to <a href="mailto:infera@melophon.com">infera@melophon.com</a> with: (1) the copyrighted work, (2) the allegedly infringing URL, (3) your contact info, (4) good-faith statement, (5) statement under penalty of perjury, (6) your signature. Knowingly false DMCA notices may incur liability under 17 U.S.C. § 512(f). Counter-notices follow § 512(g).</p>
+          <p><strong style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fbf7eb">Governing law.</strong> These terms are governed by the laws of the State of Georgia, USA, without regard to conflict-of-law provisions. Any action arising from these terms shall be brought exclusively in the state or federal courts located in Fulton County, Georgia.</p>
+          <p><strong style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fbf7eb">Independence.</strong> No advertiser, platform, political party, candidate, advocacy organization, lobbying firm, or government agency funds the publication. Underwriters do not see episodes prior to publication. Editorial decisions are independent.</p>
+          <p><strong style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fbf7eb">AI disclosure.</strong> Infera pages are compiled with Claude, an AI model made by Anthropic, under Infera's editorial rules. Each page lists its sources and confidence labels, and Melophon decides what is published.</p>
+          <p style="margin-top:10px; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(168,162,152.55)">Full text at <a href="legal.html">series.melophon.com/legal</a> · Last updated 26 May 2026</p>
+        </div>
+      </details>
+    </div>
+
+    <nav class="lf-links" aria-label="Legal links">
+      <a href="legal.html#terms">Terms of use</a><span class="lf-sep">·</span>
+      <a href="legal.html#privacy">Privacy</a><span class="lf-sep">·</span>
+      <a href="legal.html#accessibility">Accessibility</a><span class="lf-sep">·</span>
+      <a href="legal.html#corrections">Corrections</a><span class="lf-sep">·</span>
+      <a href="legal.html#reuse">Reuse policy</a><span class="lf-sep">·</span>
+      <a href="legal.html#dmca">DMCA</a><span class="lf-sep">·</span>
+      <a href="legal.html#disclosures">Editorial disclosures</a><span class="lf-sep">·</span>
+      <a href="legal.html#unsubscribe">Unsubscribe</a><span class="lf-sep">·</span>
+      <a href="mailto:infera@melophon.com">infera@melophon.com</a>
+    </nav>
+
+    <div class="lf-tail">
+      <em>Atlanta, GA · USA · v.2026.05</em>
+      <span>Last updated · 26 May 2026</span>
+    </div>
+  </div>
+</aside>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "004d41c27d234e4d91147892e7874563"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="site-kit.js" defer data-root="" data-page="brief-who-tells-the-claimant.html"></script>
+<script src="subscribe.js" defer data-root=""></script>
+</body>
+</html>
